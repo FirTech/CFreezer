@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CFreezer.Launcher" parent="Theme.CFreezer">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/cfreezer_splash_art</item>
+        <item name="android:windowSplashScreenBackground">@color/cfreezer_launch_surface</item>
+    </style>
+</resources>

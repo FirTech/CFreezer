@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CFreezer" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cfreezer_launch_surface</item>
+    </style>
+    <style name="Theme.CFreezer.Launcher" parent="Theme.CFreezer">
+        <item name="android:windowBackground">@drawable/cfreezer_launch_background</item>
+    </style>
+</resources>

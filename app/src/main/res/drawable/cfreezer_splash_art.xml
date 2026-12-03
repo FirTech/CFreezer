@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Leave space around the supplied artwork for the system splash icon mask. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_cfreezer_full"
+    android:insetLeft="22.7%"
+    android:insetTop="22.7%"
+    android:insetRight="22.7%"
+    android:insetBottom="22.7%" />

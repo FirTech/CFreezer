@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Freeze-mode tag fill. Taken from the reference freezer's own status pill colours, so the two
+        applications name the same state with the same hue. The pill keeps its original shape, size
+        and white label; only the fill changes.
+    -->
+    <color name="frozen_tag_v2">#5F6FC9</color>
+    <color name="frozen_tag_v1">#0B7285</color>
+    <color name="frozen_tag_sigstop">#B45309</color>
+    <color name="frozen_tag_default">#1E5ECC</color>
+</resources>

@@ -1,0 +1,84 @@
+package nep.timeline.cfreezer.ui.app
+
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import top.yukonga.miuix.kmp.theme.ColorSchemeMode
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.ThemeColorSpec
+import top.yukonga.miuix.kmp.theme.ThemeController
+import top.yukonga.miuix.kmp.theme.ThemePaletteStyle
+
+val LocalColorMode = compositionLocalOf { 0 }
+private const val CompactTypographyScale = 0.90f
+
+@Composable
+fun AppTheme(
+    colorMode: Int = 0,
+    keyColor: Color? = null,
+    paletteStyle: Int = 0,
+    colorSpec: Int = 0,
+    smoothRounding: Boolean = true,
+    content: @Composable () -> Unit,
+) {
+    val spec = ThemeColorSpec.entries.getOrNull(colorSpec) ?: ThemeColorSpec.Spec2021
+    val style = ThemePaletteStyle.entries.getOrNull(paletteStyle) ?: ThemePaletteStyle.Content
+    val systemDensity = LocalDensity.current
+    // Freezer-UI's default Miuix type ramp is visually larger than the compact
+    // operational UI used by the rest of Tombstone. Keep layout and hit targets
+    // unchanged while applying a consistent, app-local text scale.
+    val compactDensity = remember(systemDensity.density, systemDensity.fontScale) {
+        Density(
+            density = systemDensity.density,
+            fontScale = systemDensity.fontScale * CompactTypographyScale,
+        )
+    }
+    val controller = remember(colorMode, keyColor, spec, style) {
+        when (colorMode) {
+            1 -> ThemeController(ColorSchemeMode.Light)
+            2 -> ThemeController(ColorSchemeMode.Dark)
+            3 -> ThemeController(ColorSchemeMode.MonetSystem, keyColor = keyColor, colorSpec = spec, paletteStyle = style)
+            4 -> ThemeController(ColorSchemeMode.MonetLight, keyColor = keyColor, colorSpec = spec, paletteStyle = style)
+            5 -> ThemeController(ColorSchemeMode.MonetDark, keyColor = keyColor, colorSpec = spec, paletteStyle = style)
+            else -> ThemeController(ColorSchemeMode.System)
+        }
+    }
+    CompositionLocalProvider(
+        LocalColorMode provides colorMode,
+        LocalDensity provides compactDensity,
+    ) {
+        MiuixTheme(
+            controller = controller,
+            smoothRounding = smoothRounding,
+            content = content,
+        )
+    }
+}
+
+@Composable
+fun isInDarkTheme(): Boolean = when (LocalColorMode.current) {
+    1, 4 -> false
+
+    // Force light mode
+    2, 5, 6 -> true
+
+    // Force dark mode
+    else -> isSystemInDarkTheme() // Follow system (0 or default)
+}
+
+val KeyColors: List<Pair<String, Color>> = listOf(
+    "Blue" to Color(0xFF3482FF),
+    "Green" to Color(0xFF36D167),
+    "Purple" to Color(0xFF7C4DFF),
+    "Yellow" to Color(0xFFFFB21D),
+    "Orange" to Color(0xFFFF5722),
+    "Pink" to Color(0xFFE91E63),
+    "Teal" to Color(0xFF00BCD4),
+)
+
+fun keyColorFor(index: Int): Color? = if (index <= 0) null else KeyColors.getOrNull(index - 1)?.second
