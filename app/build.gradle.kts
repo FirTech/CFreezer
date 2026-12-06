@@ -21,6 +21,13 @@ val buildIdentity = providers.gradleProperty("cfreezerBuildId")
     .getOrElse(SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(Date()))
 require(buildIdentity.matches(Regex("[A-Za-z0-9._-]{1,80}"))) { "Invalid CFreezer build ID" }
 val strictLint = providers.gradleProperty("cfreezerStrictLint").map(String::toBoolean).getOrElse(false)
+val supportedAbis = setOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+val targetAbis = providers.gradleProperty("cfreezerAbis")
+    .map { value -> value.split(",").map(String::trim).toSet() }
+    .getOrElse(supportedAbis)
+require(targetAbis.isNotEmpty() && targetAbis.all { it in supportedAbis }) {
+    "cfreezerAbis must be a comma-separated list of: ${supportedAbis.joinToString()}"
+}
 
 val verifyReleaseSigning by tasks.registering {
     doLast {
@@ -68,7 +75,7 @@ configure<ApplicationExtension> {
         buildConfigField("String", "BUILD_ID", "\"$buildIdentity\"")
 
         ndk {
-            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            abiFilters += targetAbis
         }
     }
 
